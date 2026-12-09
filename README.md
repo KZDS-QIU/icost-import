@@ -14,7 +14,7 @@
 | 入口 | 使用情况 |
 | --- | --- |
 | **ChatGPT Work** | 已完成账单整理、出表和下载试跑。 |
-| **ChatGPT 聊天** | 当前账号或工作区需要安装并启用插件，然后在新对话里选它。若 `@` 能识别名称、对话却提示找不到 Skill，先去当前工作区的「已安装」列表确认。普通聊天里的出表还需要实测。 |
+| **ChatGPT 普通聊天** | 已实测从 GitHub Releases 下载插件 ZIP，在 ChatGPT 上传并安装后，可以在普通聊天里用 `@` 调用 `icost-import`。普通聊天里的 Excel 出表仍待实测。 |
 | **Codex** | 本地已验证。安装后新开一个本机 Codex 对话，用 `$` 搜索 `icost-import`。 |
 
 桌面端的 GitHub 插件市场是这台电脑的安装来源。想在网页版 ChatGPT 用，需要让那个账号或工作区也能访问该插件。私有仓库需要读取权限才能下载或同步。 [ChatGPT 插件使用说明](https://learn.chatgpt.com/docs/plugins)
@@ -23,7 +23,9 @@
 
 ### ChatGPT
 
-[下载最新版插件 ZIP](https://github.com/KZDS-QIU/icost-import/releases/latest/download/icost-import.zip)。首次由有权限的人在 ChatGPT 的插件界面上传。以后要升级，下载新版 ZIP，在**原插件**的详情页点「上传新版本」。ZIP 方式由你决定什么时候更新。 [ChatGPT ZIP 安装与更新](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
+**普通聊天和 Work 都可以用 ZIP 安装。** 从 [GitHub Releases 下载插件 ZIP](https://github.com/KZDS-QIU/icost-import/releases/latest/download/icost-import.zip)，用有上传权限的账号在 ChatGPT「插件」页添加。上传后打开插件详情，点「安装插件」。新开一个「聊天」或「工作」对话，输入 `@` 并选中 `icost-import`。
+
+以后要升级，下载新版 ZIP，在**原插件**的详情页点「上传新版本」。ZIP 方式由你决定什么时候更新。 [ChatGPT ZIP 安装与更新](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
 
 如果想从 GitHub 自动同步，工作区管理员可以在后台导入此插件市场并跟踪 `main`。工作区会每日检查，也可以点 **Sync now**。已有 ZIP 插件可按官方说明迁移并保留原来的插件入口。 [GitHub 同步说明](https://learn.chatgpt.com/docs/enterprise/plugin-management)
 
