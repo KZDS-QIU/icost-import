@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "icost-import",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "整理微信和支付宝账单，复核后生成 iCost 官方模板 Excel。"
 }

@@ -1,54 +1,38 @@
 # iCost Import
 
-我做了一个整理账单的小工具。把**微信支付或支付宝**导出的账单发给它，它会先按你的习惯整理，再把拿不准的交易集中列出来。你确认后，它用 **iCost 官方通用导入模板**做成一份 `.xlsx`，你拿这份 Excel 到 iCost 里选账本、预览并导入。这个 Skill 是个人项目，iCost 和 OpenAI 都没有发布它。 [iCost 模板说明](https://help.icostapp.com/guide/import/template.html)
+我做了一个整理个人账单的小工具。把**微信支付或支付宝**导出的账单发给它，它会按你的习惯整理，把拿不准的交易列出来让你确认。确认后，它用 **iCost 官方通用导入模板**生成一份 `.xlsx`，你拿这份表格到 iCost 里预览并导入。这个 Skill 是个人项目，非 iCost 或 OpenAI 官方发布。 [iCost 模板说明](https://help.icostapp.com/guide/import/template.html)
 
-## 怎么用
+## 出表前先准备官方模板
 
-1. 在 ChatGPT 新对话里输入 `@`，选中 `icost-import`，先上传几笔消费试一试。你也可以附上 iCost 历史导出，方便它参考已有的分类、账户和备注，并检查重复账单。
-2. 直接告诉它你怎么记。比如「地铁归到交通，备注统一写通勤」。有些情况历史里没出现，你可以在对话里直接补充。如果换了新对话，把上次的已确认规则摘要贴过去，方便接着用。
-3. 核对它列出的疑问和出表范围，再下载校验过的 Excel。当前对话若拿不到模板，就同轮上传 [iCost 官方模板](https://file.icostapp.com/icost_template.xlsx)。
-4. 到 iCost 里选好关联账本，先看预览。几笔试跑对得上，再处理大批账单。
+**请手动下载原版 [icost_template.xlsx](https://file.icostapp.com/icost_template.xlsx)，和账单一起上传到当前 ChatGPT 对话。** 在 Codex 本地使用时，直接给它可读取的模板文件路径即可。模板已经在当前对话里且能读取时，可以直接复用。
 
-## 在哪里用
+暂时没有模板也可以先核对账单。生成 Excel 前，需要补上这份官方模板。
 
-| 入口 | 使用情况 |
-| --- | --- |
-| **ChatGPT Work** | 已完成账单整理、出表和下载试跑。 |
-| **ChatGPT 普通聊天** | 已实测从 GitHub Releases 下载插件 ZIP，在 ChatGPT 上传并安装后，可以在普通聊天里用 `@` 调用 `icost-import`。普通聊天里的 Excel 出表仍待实测。 |
-| **Codex** | 本地已验证。安装后新开一个本机 Codex 对话，用 `$` 搜索 `icost-import`。 |
+## 手动安装和更新
 
-桌面端的 GitHub 插件市场是这台电脑的安装来源。想在网页版 ChatGPT 用，需要让那个账号或工作区也能访问该插件。私有仓库需要读取权限才能下载或同步。 [ChatGPT 插件使用说明](https://learn.chatgpt.com/docs/plugins)
+[下载最新版 icost-import.zip](https://github.com/KZDS-QIU/icost-import/releases/latest/download/icost-import.zip)。这是私有仓库，下载账号需要有读取权限。
 
-## 安装和更新
+### ChatGPT 普通聊天和 Work
 
-### ChatGPT
+在 ChatGPT 的「插件」页上传 ZIP，打开插件详情后点「安装插件」。新开一个普通聊天或 Work 对话，输入 `@`，选中 `icost-import`。
 
-**普通聊天和 Work 都可以用 ZIP 安装。** 从 [GitHub Releases 下载插件 ZIP](https://github.com/KZDS-QIU/icost-import/releases/latest/download/icost-import.zip)，用有上传权限的账号在 ChatGPT「插件」页添加。上传后打开插件详情，点「安装插件」。新开一个「聊天」或「工作」对话，输入 `@` 并选中 `icost-import`。
+以后要升级，下载更高版本的 ZIP，在**原插件详情页**点「上传新版本」。 [ChatGPT ZIP 安装与更新](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
 
-以后要升级，下载新版 ZIP，在**原插件**的详情页点「上传新版本」。ZIP 方式由你决定什么时候更新。 [ChatGPT ZIP 安装与更新](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
+### Codex 本地
 
-如果想从 GitHub 自动同步，工作区管理员可以在后台导入此插件市场并跟踪 `main`。工作区会每日检查，也可以点 **Sync now**。已有 ZIP 插件可按官方说明迁移并保留原来的插件入口。 [GitHub 同步说明](https://learn.chatgpt.com/docs/enterprise/plugin-management)
+解压同一个 ZIP，把里面的 `skills/icost-import/` 整个文件夹复制到项目的 `.agents/skills/icost-import`。新开一个 Codex 对话，输入 `$` 选择 `icost-import`。以后可以下载新版 ZIP，替换这份文件夹。 [Codex 技能目录说明](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
-### Codex
+## 第一次怎么用
 
-在桌面端添加插件市场，来源填 `https://github.com/KZDS-QIU/icost-import.git`，Git 引用填 `main`，稀疏路径留空。添加后，在市场里安装 `icost-import`。也可以把下面两行交给本机 Codex 执行。 [Codex 安装说明](https://learn.chatgpt.com/docs/cli/reference#codex-plugin)
-
-```powershell
-codex plugin marketplace add https://github.com/KZDS-QIU/icost-import.git --ref main
-codex plugin add icost-import@icost-marketplace
-```
-
-更新时先刷新市场，再安装新版。 [Codex 更新示例](https://github.com/openai/community-plugins#update-or-remove)
-
-```powershell
-codex plugin marketplace upgrade icost-marketplace
-codex plugin add icost-import@icost-marketplace
-```
+1. **先拿几笔消费试一下。** 发微信或支付宝账单和官方模板。如果手边有 iCost 历史导出，也可以一起发，方便参考分类、账户和备注，以及核对重复交易。
+2. **直接告诉它你怎么记。** 比如「地铁归到交通，备注写通勤」。历史里没有的习惯也可以补充。换新对话时，把上次的规则摘要贴进去，就能接着用。
+3. **确认有疑问的交易。** 等它把拿不准的项目集中列出来，你确认后再下载校验过的 Excel。
+4. **在 iCost 里预览并导入。** 先选好账本，核对几笔的金额、账户和分类。试跑对得上，再处理整批账单。
 
 <details>
 <summary>用虚构清单在本机试跑脚本</summary>
 
-需要 Python 3.10 或更新版本。下载 [iCost 官方模板](https://file.icostapp.com/icost_template.xlsx)，把下面的模板路径和输出路径换成自己的位置。输出用一个新文件名。
+需要 Python 3.10 或更新版本。把下面的模板和输出路径换成自己电脑上的位置，输出使用新文件名。
 
 ```powershell
 python plugins/icost-import/skills/icost-import/scripts/export_icost.py `
@@ -57,6 +41,6 @@ python plugins/icost-import/skills/icost-import/scripts/export_icost.py `
   --output "C:/path/to/icost-mock.xlsx"
 ```
 
-脚本会重新打开成品，核对行值和模板结构。实际账单、记账规则、确认清单和导出的文件请留在自己的私有目录。
+脚本会重新打开成品，核对每行和模板结构。实际账单、记账规则、确认清单和导出的文件请留在自己的私有目录。
 
 </details>
