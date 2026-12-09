@@ -1,0 +1,77 @@
+{
+  "source_count": 9,
+  "allow_partial": true,
+  "records": [
+    {
+      "source": "虚构微信第 2 行",
+      "status": "confirmed",
+      "kind": "split_payment",
+      "source_amount": "100.00",
+      "rows": [
+        { "date": "2026-11-16 09:30:10", "type": "支出", "amount": "30", "category": "生活", "subcategory": "文具", "account1": "示例零钱", "note": "组合支付", "currency": "CNY" },
+        { "date": "2026-11-16 09:30:10", "type": "支出", "amount": "70", "category": "生活", "subcategory": "文具", "account1": "示例银行卡", "note": "组合支付", "currency": "CNY" }
+      ]
+    },
+    {
+      "source": "虚构微信第 3 行",
+      "status": "confirmed",
+      "kind": "transfer_with_fee",
+      "source_amount": "1000.00",
+      "rows": [
+        { "date": "2026-11-17 18:16", "type": "转账", "amount": "999", "account1": "示例零钱", "account2": "示例银行卡", "note": "零钱提现", "currency": "CNY" },
+        { "date": "2026-11-17 18:16", "type": "支出", "amount": "1", "category": "费用", "subcategory": "手续费", "account1": "示例零钱", "note": "提现服务费", "currency": "CNY" }
+      ]
+    },
+    {
+      "source": "虚构微信第 4 行",
+      "status": "deferred",
+      "reason": "分类尚未确认"
+    },
+    {
+      "source": "虚构微信第 5 行",
+      "status": "excluded",
+      "reason": "与虚构微信第 3 行为同一笔提现且字段一致"
+    },
+    {
+      "source": "虚构微信第 6 行",
+      "status": "confirmed",
+      "kind": "single",
+      "source_amount": "18",
+      "rows": [
+        { "date": "2026-11-18 12:30", "type": "支出", "amount": "18", "category": "餐饮", "subcategory": "三餐", "account1": "示例零钱", "note": "午餐", "currency": "CNY", "tags": ["待报销"] }
+      ]
+    },
+    {
+      "source": "虚构微信第 7 行",
+      "status": "confirmed",
+      "kind": "single",
+      "source_amount": "18",
+      "rows": [
+        { "date": "2026年11月18日 12:30", "type": "支出", "amount": "18.00", "category": "餐饮", "subcategory": "三餐", "account1": "示例零钱", "note": "午餐", "currency": "CNY" }
+      ]
+    },
+    {
+      "source": "虚构支付宝第 2 行",
+      "status": "confirmed",
+      "kind": "single",
+      "source_amount": "12.50",
+      "rows": [
+        { "date": "2026/11/18 21:53:04", "type": "支出", "amount": "12.50", "category": "软件", "subcategory": "订阅", "account1": "示例外币卡", "note": "=1+1", "currency": "USD", "tags": ["实验", "订阅"] }
+      ]
+    },
+    {
+      "source": "虚构支付宝第 3 行",
+      "status": "manual",
+      "reason": "已到账，按用户选择在原单上做原生退款"
+    },
+    {
+      "source": "虚构支付宝第 4 行",
+      "status": "confirmed",
+      "kind": "single",
+      "source_amount": "200",
+      "rows": [
+        { "date": "2026-11-20", "type": "收入", "amount": "200", "category": "报酬", "subcategory": "稿费", "account1": "示例银行卡", "currency": "CNY" }
+      ]
+    }
+  ]
+}

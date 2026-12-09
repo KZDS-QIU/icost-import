@@ -1,0 +1,15 @@
+{
+  "name": "icost-marketplace",
+  "interface": {
+    "displayName": "iCost"
+  },
+  "plugins": [
+    {
+      "name": "icost-import",
+      "source": {
+        "source": "local",
+        "path": "./plugins/icost-import"
+      }
+    }
+  ]
+}

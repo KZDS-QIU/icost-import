@@ -1,0 +1,27 @@
+# 本地项目交接和验收记录
+/DEVELOPMENT_WORKFLOW.md
+/LIGHTWEIGHT_VALIDATION.md
+/PRD.md
+/PROJECT_MANAGER.md
+/REVIEW_LOG.md
+/TECHNICAL_DESIGN.md
+
+# 账单、用户规则、输出和本地配置
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.tsv
+*.zip
+*.tar.gz
+confirmed.json
+icost_export_report*.json
+/.local/
+/private/
+/outputs/
+/.env
+/.env.*
+
+# Python 缓存
+__pycache__/
+*.pyc

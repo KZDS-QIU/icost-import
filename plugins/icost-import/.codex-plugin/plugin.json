@@ -1,0 +1,6 @@
+{
+  "name": "icost-import",
+  "version": "1.0.3",
+  "description": "整理微信和支付宝账单，复核后生成 iCost 官方模板 Excel。",
+  "skills": "./skills/"
+}
