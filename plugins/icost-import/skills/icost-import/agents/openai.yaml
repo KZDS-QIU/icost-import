@@ -1,0 +1,3 @@
+interface:
+  display_name: "iCost 账单导入"
+  short_description: "整理微信和支付宝账单，确认分类与账户后生成 iCost 导入 Excel"
