@@ -1,30 +1,52 @@
 # iCost Import
 
-iCost Import 是整理微信和支付宝账单的 Skill。它参考 iCost 历史记录和用户明确规则，集中核对疑问，再用脚本填写并校验 iCost 官方导入模板。用户在 iCost 选择账本并导入。
+我做了一个整理账单的小工具。把**微信支付或支付宝**导出的账单发给它，它会先按你的习惯整理，再把拿不准的交易集中列出来。你确认后，它用 **iCost 官方通用导入模板**做成一份 `.xlsx`，你拿这份 Excel 到 iCost 里选账本、预览并导入。这个 Skill 是个人项目，iCost 和 OpenAI 都没有发布它。 [iCost 模板说明](https://help.icostapp.com/guide/import/template.html)
 
-## 从 GitHub 安装到 Codex
+## 怎么用
 
-发布此仓库后，将下面的 `OWNER/REPO` 换成 GitHub 仓库的实际路径。私有仓库需要当前 Git 凭据有读取权限。 [Codex 插件命令](https://learn.chatgpt.com/docs/cli/reference#codex-plugin-marketplace)
+1. 在 ChatGPT 新对话里输入 `@`，选中 `icost-import`，先上传几笔消费试一试。你也可以附上 iCost 历史导出，方便它参考已有的分类、账户和备注，并检查重复账单。
+2. 直接告诉它你怎么记。比如「地铁归到交通，备注统一写通勤」。有些情况历史里没出现，你可以在对话里直接补充。如果换了新对话，把上次的已确认规则摘要贴过去，方便接着用。
+3. 核对它列出的疑问和出表范围，再下载校验过的 Excel。当前对话若拿不到模板，就同轮上传 [iCost 官方模板](https://file.icostapp.com/icost_template.xlsx)。
+4. 到 iCost 里选好关联账本，先看预览。几笔试跑对得上，再处理大批账单。
+
+## 在哪里用
+
+| 入口 | 使用情况 |
+| --- | --- |
+| **ChatGPT Work** | 已完成账单整理、出表和下载试跑。 |
+| **ChatGPT 聊天** | 当前账号或工作区需要安装并启用插件，然后在新对话里选它。若 `@` 能识别名称、对话却提示找不到 Skill，先去当前工作区的「已安装」列表确认。普通聊天里的出表还需要实测。 |
+| **Codex** | 本地已验证。安装后新开一个本机 Codex 对话，用 `$` 搜索 `icost-import`。 |
+
+桌面端的 GitHub 插件市场是这台电脑的安装来源。想在网页版 ChatGPT 用，需要让那个账号或工作区也能访问该插件。私有仓库需要读取权限才能下载或同步。 [ChatGPT 插件使用说明](https://learn.chatgpt.com/docs/plugins)
+
+## 安装和更新
+
+### ChatGPT
+
+[下载最新版插件 ZIP](https://github.com/KZDS-QIU/icost-import/releases/latest/download/icost-import.zip)。首次由有权限的人在 ChatGPT 的插件界面上传。以后要升级，下载新版 ZIP，在**原插件**的详情页点「上传新版本」。ZIP 方式由你决定什么时候更新。 [ChatGPT ZIP 安装与更新](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
+
+如果想从 GitHub 自动同步，工作区管理员可以在后台导入此插件市场并跟踪 `main`。工作区会每日检查，也可以点 **Sync now**。已有 ZIP 插件可按官方说明迁移并保留原来的插件入口。 [GitHub 同步说明](https://learn.chatgpt.com/docs/enterprise/plugin-management)
+
+### Codex
+
+在桌面端添加插件市场，来源填 `https://github.com/KZDS-QIU/icost-import.git`，Git 引用填 `main`，稀疏路径留空。添加后，在市场里安装 `icost-import`。也可以把下面两行交给本机 Codex 执行。 [Codex 安装说明](https://learn.chatgpt.com/docs/cli/reference#codex-plugin)
 
 ```powershell
-codex plugin marketplace add OWNER/REPO --ref main
+codex plugin marketplace add https://github.com/KZDS-QIU/icost-import.git --ref main
 codex plugin add icost-import@icost-marketplace
 ```
 
-有新版时刷新 GitHub 来源，再安装对应版本。 [OpenAI 插件目录示例](https://github.com/openai/community-plugins#update-or-remove)
+更新时先刷新市场，再安装新版。 [Codex 更新示例](https://github.com/openai/community-plugins#update-or-remove)
 
 ```powershell
 codex plugin marketplace upgrade icost-marketplace
 codex plugin add icost-import@icost-marketplace
 ```
 
-## 在 ChatGPT Work 中同步
+<details>
+<summary>用虚构清单在本机试跑脚本</summary>
 
-工作区管理员可在 **Admin → Plugins → Add → Import marketplace** 导入仓库地址，跟踪 `main`。同步后从 Plugins 安装并在 Work 对话里选用 `icost-import`。更新可以等每日同步，也可以在后台点 **Sync now**。已有手动上传的插件如需保留原入口，按官方步骤使用同工作区的 `pluginId` 迁移。 [ChatGPT 工作区从 GitHub 导入与同步](https://learn.chatgpt.com/docs/enterprise/plugin-management)
-
-## 本地试跑
-
-脚本使用 Python 3.10 或更新版本的标准库。下载 [iCost 官方模板](https://file.icostapp.com/icost_template.xlsx)，将示例命令中的模板路径改成实际位置，并指定一个可写的新文件名。试跑使用随插件提供的虚构确认清单。
+需要 Python 3.10 或更新版本。下载 [iCost 官方模板](https://file.icostapp.com/icost_template.xlsx)，把下面的模板路径和输出路径换成自己的位置。输出用一个新文件名。
 
 ```powershell
 python plugins/icost-import/skills/icost-import/scripts/export_icost.py `
@@ -33,4 +55,6 @@ python plugins/icost-import/skills/icost-import/scripts/export_icost.py `
   --output "C:/path/to/icost-mock.xlsx"
 ```
 
-脚本会在交付前重新打开成品并核对行值和模板结构。个人账单、规则摘要、真实确认清单及实际输出存放在自己的私有目录。
+脚本会重新打开成品，核对行值和模板结构。实际账单、记账规则、确认清单和导出的文件请留在自己的私有目录。
+
+</details>
